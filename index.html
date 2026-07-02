@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <script src="static/script.js" defer></script>
+
+<body>
+
+    <div id="flash-overlay"></div>
+
+    <div class="header">
+        <span class="date-text"></span>
+        <span class="time-text"></span>
+        <div class="weather-container">
+            <img id="weather-img" class="weather-img">
+            <span class="weather-text"></span>
+        </div>
+
+    </div>
+
+    <div class="page-wrapper">
+        <div class="content-container">
+            <div class="question-container">
+                <span id="math-question" class="question-text">example</span>
+            </div>
+            <div class="typing-box" id="typing-box">
+                <span id="typing-result"></span>
+            </div>
+            <div class="keypad-container">
+                <div class="num-key-container">
+                    <button id="key1" class="key">1</button>
+                    <button id="key2" class="key">2</button>
+                    <button id="key3" class="key">3</button>
+                    <button id="key4" class="key">4</button>
+                    <button id="key5" class="key">5</button>
+                    <button id="key6" class="key">6</button>
+                    <button id="key7" class="key">7</button>
+                    <button id="key8" class="key">8</button>
+                    <button id="key9" class="key">9</button>
+                    <button id="test" class="key">test</button>
+                    <button id="key0" class="key">0</button>
+                    <button id="key-backspace" class="key">⌫</button>
+                </div>
+                <button id="confirm-key" class="confirm-key">Confirm</button>
+            </div>
+            <div>
+                <!-- spacer -->
+
+            </div>
+        </div>
+
+        <div class="page-two">
+
+            <div id="time-options-grid" class="time-options-grid">
+                <button id="opt1" class="time-option">6:30</button>
+                <button id="opt2" class="time-option">7:30</button>
+                <button id="opt3" class="time-option">9:00</button>
+                <button id="opt4" class="time-option">No Alarm</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
