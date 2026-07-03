@@ -52,41 +52,6 @@ async function updateWeather() {
 updateWeather();
 
 /* -------------------------------------------------------------------- */
-/* Clock / date                                                         */
-/* -------------------------------------------------------------------- */
-
-const timeText = document.querySelector(".time-text");
-const dateText = document.querySelector(".date-text");
-
-// returns "H:MM" (matches the old `slice(0, indexOf(":") + 3)` truncation)
-function shortTime(date) {
-    const str = date.toLocaleTimeString();
-    return str.slice(0, str.indexOf(":") + 3);
-}
-
-let alarmStart = shortTime(new Date());
-let alarmGoing = false;
-let alarmDismissed = false;
-
-function tick() {
-    const now = new Date();
-    timeText.textContent = now.toLocaleTimeString();
-    dateText.textContent = now.toDateString();
-
-    const currentTime = shortTime(now);
-    if (currentTime === alarmStart) {
-        if (!alarmDismissed) {
-            alarmGoing = true;
-            flashColors();
-        }
-    } else {
-        alarmDismissed = false; // reset once the clock moves past the alarm minute
-    }
-}
-tick();
-setInterval(tick, 1000);
-
-/* -------------------------------------------------------------------- */
 /* Alarm flash + sound                                                  */
 /* -------------------------------------------------------------------- */
 
@@ -107,6 +72,42 @@ async function flashColors() {
         audio.play();
     }
 }
+
+/* -------------------------------------------------------------------- */
+/* Clock / date                                                         */
+/* -------------------------------------------------------------------- */
+
+const timeText = document.querySelector(".time-text");
+const dateText = document.querySelector(".date-text");
+
+// returns "H:MM" (matches the old `slice(0, indexOf(":") + 3)` truncation)
+function shortTime(date) {
+    const str = date.toLocaleTimeString();
+    return str.slice(0, str.indexOf(":") + 3);
+}
+
+let alarmStart = null; // no alarm armed until the user picks a time (or hits test)
+let alarmGoing = false;
+let alarmDismissed = false;
+
+function tick() {
+    const now = new Date();
+    timeText.textContent = now.toLocaleTimeString();
+    dateText.textContent = now.toDateString();
+
+    const currentTime = shortTime(now);
+    if (alarmStart !== null && currentTime === alarmStart) {
+        if (!alarmDismissed && !alarmGoing) {
+            // only kick off one flashing/meowing loop per alarm — not one per tick
+            alarmGoing = true;
+            flashColors();
+        }
+    } else {
+        alarmDismissed = false; // reset once the clock moves past the alarm minute
+    }
+}
+tick();
+setInterval(tick, 1000);
 
 /* -------------------------------------------------------------------- */
 /* Math-typing keypad                                                   */
@@ -163,7 +164,13 @@ keypad.addEventListener("click", (event) => {
 });
 
 testKey.addEventListener("click", () => {
+    // fire the alarm right now, regardless of any previous dismissal
     alarmStart = shortTime(new Date());
+    alarmDismissed = false;
+    if (!alarmGoing) {
+        alarmGoing = true;
+        flashColors();
+    }
 });
 
 confirmKey.addEventListener("click", () => {
